@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DESAFIO PROGRAMAS EN JAVASCRIPT</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #ff00b3; }
+        header { text-align: center; margin-bottom: 30px; }
+        .contenedor { display: flex; max-width: 1000px; margin: auto; background: rgb(188, 117, 221); padding: 20px; border: 1px solid #c45dc4; }
+        .menu { width: 30%; border-right: 1px solid #45bbf1; padding-right: 20px; }
+        .menu button { display: block; width: 100%; padding: 8px; margin-bottom: 5px; cursor: pointer; background: #ceebc5; border: 1px solid #4dda59; }
+        .contenido { width: 70%; padding-left: 20px; }
+        .resultado-box { margin-top: 20px; padding: 15px; border: 2px solid #0056b3; background-color: #8daddd; }
+        .plus { font-weight: bold; color: #cc0000; }
+        h1 { color: aqua;}
+    </style>
+</head>
+<body >
+
+    <header>
+        <h1>B I E N V E N I D O S !</h1>
+        <h3>hecho por Cornejo Quisbert Natalia Andrea. 13757063 LP.</h3>
+    </header>
+
+    <div class="contenedor" >
+        <div class="menu">
+            <h2>Menú de Ejercicios</h2>
+            
+            <h3>🌌 Area de Astronomía </h3>
+            <button onclick="cargarEjercicio('astro1')">1. Brillo Estelar (IF)</button>
+            <button onclick="cargarEjercicio('astro2')">2. Distancias (FOR)</button>
+            <button onclick="cargarEjercicio('astro3')">3. Cráteres (WHILE)</button>
+            <button onclick="cargarEjercicio('astro4')">4. Cuerpo Celeste (SWITCH)</button>
+            <button onclick="cargarEjercicio('astro5')">5. Nivel de Luz (DO WHILE)</button>
+            
+            <h3>🏥 Area de Salud </h3>
+            <button onclick="cargarEjercicio('salud1')">1. Presión Arterial (IF)</button>
+            <button onclick="cargarEjercicio('salud2')">2. Temperaturas (FOR)</button>
+            <button onclick="cargarEjercicio('salud3')">3. Fiebre (WHILE)</button>
+            <button onclick="cargarEjercicio('salud4')">4. TRIAGE (SWITCH)</button>
+            <button onclick="cargarEjercicio('salud5')">5. SpO2 (DO WHILE)</button>
+
+            <h3>♻️ Area de Medio Ambiente </h3>
+            <button onclick="cargarEjercicio('amb1')">1. Calidad del Aire (IF)</button>
+            <button onclick="cargarEjercicio('amb2')">2. Nivel de Ruido (FOR)</button>
+            <button onclick="cargarEjercicio('amb3')">3. Focos de Calor (WHILE)</button>
+            <button onclick="cargarEjercicio('amb4')">4. Tipo de Residuo (SWITCH)</button>
+            <button onclick="cargarEjercicio('amb5')">5. Nivel del Río (DO WHILE)</button>
+        </div>
+
+        <div class="contenido">
+            <h2>Área de Interacción</h2>
+            <div id="interaccion_ejercicio">
+                <p>Seleccione un ejercicio del menú.</p>
+            </div>
+
+            <div class="resultado-box">
+                <h3>Resultado del Programa</h3>
+                <div id="resultado_output">Esperando ejecución...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/astronomia.js"></script>
+    <script src="js/salud.js"></script>
+    <script src="js/medioambiente.js"></script>
+    
+    <script>
+        function cargarEjercicio(id) {
+            const interaccionDiv = document.getElementById('interaccion_ejercicio');
+            const outputDiv = document.getElementById('resultado_output');
+            outputDiv.innerHTML = 'Esperando ejecución...';
+            switch (id) {
+                case 'astro1':
+                    interaccionDiv.innerHTML = '<h3>1. Clasificación de Brillo Estelar (IF)</h3><label for="m">Magnitud (m):</label><input type="number" id="m" value="1.5"><button onclick="clasificarBrillo()">Clasificar</button>';
+                    break;
+                case 'astro2':
+                    interaccionDiv.innerHTML = '<h3>2. Registrar Distancias (FOR)<button onclick="registrarDistancias()">Iniciar Registro</button>';
+                    break;
+                case 'astro3':
+                    interaccionDiv.innerHTML = '<h3>3. Contar Cráteres (WHILE)</h3><button onclick="contarCraters()">Iniciar Conteo</button>';
+                    break;
+                case 'astro4':
+                    interaccionDiv.innerHTML = '<h3>4. Identificar Cuerpo (SWITCH)</h3><label for="cod_astro">Código (1-5 ó E, P, C, A, G):</label><input type="text" id="cod_astro" value="3"><button onclick="identificarCuerpo()">Identificar</button>';
+                    break;
+                case 'astro5':
+                    interaccionDiv.innerHTML = '<h3>5. Nivel de Luz (DO WHILE)</h3><button onclick="registroNivelesLuz()">Iniciar Monitoreo</button>';
+                    break;
+                
+                case 'salud1':
+                    interaccionDiv.innerHTML = '<h3>1. Presión Arterial (IF)</h3><label for="sis">Sistólica:</label><input type="number" id="sis" value="135"><label for="dia">Diastólica:</label><input type="number" id="dia" value="85"><button onclick="clasificarPresion()">Clasificar</button>';
+                    break;
+                case 'salud2':
+                    interaccionDiv.innerHTML = '<h3>2. Temperaturas (FOR)</h3><button onclick="registrarTemperaturas()">Iniciar Registro</button>';
+                    break;
+                case 'salud3':
+                    interaccionDiv.innerHTML = '<h3>3. Fiebre (WHILE)</h3><button onclick="contarFiebre()">Iniciar Conteo</button>';
+                    break;
+                case 'salud4':
+                    interaccionDiv.innerHTML = '<h3>4. TRIAGE (SWITCH)</h3><label for="cod_triage">Código (1-4):</label><input type="text" id="cod_triage" value="2"><button onclick="clasificarTriage()">Clasificar</button>';
+                    break;
+                case 'salud5':
+                    interaccionDiv.innerHTML = '<h3>5. SpO2 (DO WHILE)</h3><button onclick="medirSaturacion()">Iniciar Monitoreo</button>';
+                    break;
+
+                case 'amb1':
+                    interaccionDiv.innerHTML = '<h3>1. Calidad del Aire (IF)</h3><label for="aqi">Valor AQI:</label><input type="number" id="aqi" value="180"><button onclick="clasificarAQI()">Clasificar</button>';
+                    break;
+                case 'amb2':
+                    interaccionDiv.innerHTML = '<h3>2. Ruido Ambiental (FOR)</h3><button onclick="registrarRuido()">Iniciar Registro</button>';
+                    break;
+                case 'amb3':
+                    interaccionDiv.innerHTML = '<h3>3. Focos de Calor (WHILE)</h3><button onclick="contarFocosCalor()">Iniciar Conteo</button>';
+                    break;
+                case 'amb4':
+                    interaccionDiv.innerHTML = '<h3>4. Tipo de Residuo (SWITCH)</h3><label for="cod_res">Código (1-5):</label><input type="text" id="cod_res" value="5"><button onclick="clasificarResiduo()">Clasificar</button>';
+                    break;
+                case 'amb5':
+                    interaccionDiv.innerHTML = '<h3>5. Nivel del Río (DO WHILE)</h3><button onclick="monitorearRio()">Iniciar Monitoreo</button>';
+                    break;
+                default:
+                    interaccionDiv.innerHTML = '<p>Seleccione un ejercicio válido.</p>';
+            }
+        }
+    </script>
+</body>
+</html>
